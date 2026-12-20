@@ -147,6 +147,42 @@
     .tag { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 9999px; background: var(--surface-muted); color: var(--body); border: 1px solid var(--border); }
     .tag.hot { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
 
+    /* 사다리 타기 */
+    .ladder-band { background: var(--surface); border-bottom: 1px solid var(--border); padding: 24px 0 26px; }
+    .ladder-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .ladder-head h2 { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; }
+    .ladder-head p { font-size: 14px; color: var(--body); margin-top: 4px; }
+    .ladder-actions { display: flex; gap: 6px; }
+    .ladder-actions .btn-outline { height: 40px; padding: 0 14px; }
+    .ladder-box { background: var(--canvas); border: 1px solid var(--border); border-radius: 12px; padding: 14px 6px; }
+    .ld-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ld-start {
+      justify-self: center; width: 46px; height: 46px; border-radius: 9999px; border: 1.5px solid var(--ink); background: var(--surface);
+      font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; transition: background-color .15s ease;
+    }
+    .ld-start:hover { background: var(--surface-muted); }
+    .ld-start:focus-visible, .ladder-actions .btn-outline:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .ld-start.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .ld-start:disabled { cursor: default; }
+    .ld-start:disabled:not(.on) { opacity: .4; }
+    #ld-svg { display: block; width: 100%; height: 260px; margin: 6px 0; }
+    .ld-line { stroke: var(--border-strong); stroke-width: 3; stroke-linecap: round; }
+    .ld-path { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+    .ld-card {
+      margin: 0 3px; border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 10px 4px; text-align: center;
+      min-height: 64px; display: flex; flex-direction: column; justify-content: center; transition: background-color .2s ease, border-color .2s ease;
+    }
+    .ld-card b { font-size: 13.5px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+    .ld-card span { font-size: 11.5px; color: var(--muted); margin-top: 3px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .ld-card.hidden { background: var(--surface-muted); border-style: dashed; border-color: var(--border-strong); }
+    .ld-card.hidden b { font-size: 20px; color: var(--muted); }
+    .ld-card.hit { border-color: var(--accent); background: var(--accent-soft); }
+    .ld-card.hit b { color: var(--accent); }
+    .ld-result { margin-top: 12px; font-size: 15.5px; font-weight: 600; min-height: 26px; letter-spacing: -0.01em; }
+    .ld-result b { color: var(--accent); font-weight: 800; }
+    .ld-result a { font-size: 13.5px; font-weight: 600; color: var(--body); margin-left: 8px; text-underline-offset: 3px; }
+    .ld-note { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
     /* 하이마트 견적 */
     .quote { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 6px 18px; }
     .q-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 16px 0; border-top: 1px solid var(--border); }
@@ -279,6 +315,8 @@
       .pc { grid-template-columns: 1fr 1fr; gap: 24px; }
       .sec-head h2 { font-size: 23px; }
       .scroll-hint { display: none; }
+      #ld-svg { height: 300px; }
+      .ladder-box { padding: 16px 24px; }
       .q-gap { grid-template-columns: 1fr 1fr 1fr; }
     }
     @media (min-width: 1040px) {
@@ -311,6 +349,7 @@
         <span class="brand-sub">영쓰의 허리를 위해</span>
       </a>
       <nav class="nav-links" aria-label="섹션 이동">
+        <a href="#ladder">사다리</a>
         <a href="#quote">견적</a>
         <a href="#summary">요약</a>
         <a href="#table">비교표</a>
@@ -323,6 +362,27 @@
   </header>
 
   <main id="top">
+    <section class="ladder-band" id="ladder" aria-labelledby="ld-title">
+      <div class="wrap">
+        <div class="ladder-head">
+          <div>
+            <h2 id="ld-title">사다리 타기로 한 대 뽑기</h2>
+            <p>번호를 하나 누르면 사다리를 따라 내려갑니다. 아래 결과는 도착할 때까지 가려져 있어요.</p>
+          </div>
+          <div class="ladder-actions">
+            <button type="button" class="btn-outline" id="ld-new">새 사다리</button>
+            <button type="button" class="btn-outline" id="ld-all">전부 공개</button>
+          </div>
+        </div>
+        <div class="ladder-box">
+          <div class="ld-row" id="ld-top"></div>
+          <svg id="ld-svg" role="img" aria-label="무작위로 그린 사다리"></svg>
+          <div class="ld-row" id="ld-bottom"></div>
+        </div>
+        <div class="ld-result" id="ld-result" aria-live="polite"></div>
+        <p class="ld-note">재미로 하는 뽑기예요. 실제 결정은 아래 비교와 매장 체험으로.</p>
+      </div>
+    </section>
     <section class="hero">
       <div class="wrap hero-inner">
         <div>
@@ -931,6 +991,152 @@
       });
     });
     render('waist');
+
+    // 사다리 타기
+    (function () {
+      var items = [
+        { name: '코지마 A430',   price: '276만 원', href: '#d-cozyma' },
+        { name: '제스파 퍼스트클래스', price: '225만 원', href: '#d-zespa' },
+        { name: '세라젬 M8',     price: '346만 원', href: '#d-ceragem' },
+        { name: '세라젬 M10',    price: '501만 원', href: '#d-m10' }
+      ];
+      var N = 4, LEVELS = 10, NS = 'http://www.w3.org/2000/svg';
+      var svg = document.getElementById('ld-svg');
+      var topRow = document.getElementById('ld-top');
+      var bottomRow = document.getElementById('ld-bottom');
+      var result = document.getElementById('ld-result');
+      var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var order, rungs, revealed, picked, landed, busy, timer;
+
+      function shuffle(a) {
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      function build() {
+        order = shuffle([0, 1, 2, 3]);
+        rungs = [];
+        for (var l = 0; l < LEVELS; l++) {
+          var row = [];
+          for (var g = 0; g < N - 1; g++) row.push(!row[g - 1] && Math.random() < 0.45);
+          rungs.push(row);
+        }
+        // 모든 칸 사이에 가로줄이 최소 두 개는 있도록 보정
+        for (var g2 = 0; g2 < N - 1; g2++) {
+          var cnt = rungs.filter(function (r) { return r[g2]; }).length;
+          var tries = 0;
+          while (cnt < 2 && tries < 40) {
+            var l2 = Math.floor(Math.random() * LEVELS), r2 = rungs[l2];
+            if (!r2[g2] && !r2[g2 - 1] && !r2[g2 + 1]) { r2[g2] = true; cnt++; }
+            tries++;
+          }
+        }
+        revealed = [false, false, false, false];
+        picked = -1; landed = -1; busy = false;
+        clearTimeout(timer);
+        result.textContent = '';
+        renderTop(); renderBottom(); draw(false);
+      }
+
+      function renderTop() {
+        topRow.innerHTML = [0, 1, 2, 3].map(function (i) {
+          return '<button type="button" class="ld-start' + (i === picked ? ' on' : '') + '" data-i="' + i + '"' +
+            (picked >= 0 ? ' disabled' : '') + ' aria-label="' + (i + 1) + '번 출발">' + (i + 1) + '</button>';
+        }).join('');
+      }
+
+      function renderBottom() {
+        bottomRow.innerHTML = order.map(function (it, pos) {
+          var item = items[it];
+          if (!revealed[pos]) return '<div class="ld-card hidden"><b>?</b></div>';
+          return '<div class="ld-card' + (pos === landed ? ' hit' : '') + '"><b>' + item.name + '</b><span>' + item.price + '</span></div>';
+        }).join('');
+      }
+
+      function geom() {
+        var W = svg.clientWidth, H = svg.clientHeight;
+        return {
+          W: W, H: H,
+          x: function (c) { return W * (c + 0.5) / N; },
+          y: function (l) { return 14 + (l + 0.5) * (H - 28) / LEVELS; }
+        };
+      }
+
+      function trace(start, G) {
+        var c = start, pts = [[G.x(c), 0]];
+        for (var l = 0; l < LEVELS; l++) {
+          var y = G.y(l);
+          if (c > 0 && rungs[l][c - 1]) { pts.push([G.x(c), y]); c--; pts.push([G.x(c), y]); }
+          else if (c < N - 1 && rungs[l][c]) { pts.push([G.x(c), y]); c++; pts.push([G.x(c), y]); }
+        }
+        pts.push([G.x(c), G.H]);
+        return { pts: pts, end: c };
+      }
+
+      function line(x1, y1, x2, y2) {
+        var e = document.createElementNS(NS, 'line');
+        e.setAttribute('x1', x1); e.setAttribute('y1', y1); e.setAttribute('x2', x2); e.setAttribute('y2', y2);
+        e.setAttribute('class', 'ld-line');
+        return e;
+      }
+
+      function draw(animate) {
+        var G = geom();
+        if (!G.W) return;
+        svg.setAttribute('viewBox', '0 0 ' + G.W + ' ' + G.H);
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        for (var c = 0; c < N; c++) svg.appendChild(line(G.x(c), 0, G.x(c), G.H));
+        for (var l = 0; l < LEVELS; l++) {
+          for (var g = 0; g < N - 1; g++) if (rungs[l][g]) svg.appendChild(line(G.x(g), G.y(l), G.x(g + 1), G.y(l)));
+        }
+        if (picked < 0) return null;
+        var t = trace(picked, G), len = 0;
+        for (var i = 1; i < t.pts.length; i++) len += Math.abs(t.pts[i][0] - t.pts[i - 1][0]) + Math.abs(t.pts[i][1] - t.pts[i - 1][1]);
+        var pl = document.createElementNS(NS, 'polyline');
+        pl.setAttribute('class', 'ld-path');
+        pl.setAttribute('points', t.pts.map(function (p) { return p[0] + ',' + p[1]; }).join(' '));
+        svg.appendChild(pl);
+        if (animate && !reduce) {
+          pl.style.strokeDasharray = len;
+          pl.style.strokeDashoffset = len;
+          pl.getBoundingClientRect();
+          pl.style.transition = 'stroke-dashoffset 1.8s ease-in-out';
+          requestAnimationFrame(function () { pl.style.strokeDashoffset = 0; });
+        }
+        return t.end;
+      }
+
+      function finish(end) {
+        landed = end;
+        revealed[end] = true;
+        busy = false;
+        renderBottom();
+        var item = items[order[end]];
+        result.innerHTML = (picked + 1) + '번 → <b>' + item.name + '</b> (견적 ' + item.price + ')<a href="' + item.href + '">장단점 보기</a>';
+      }
+
+      topRow.addEventListener('click', function (e) {
+        var b = e.target.closest('.ld-start');
+        if (!b || busy || picked >= 0) return;
+        picked = +b.dataset.i;
+        busy = true;
+        renderTop();
+        result.textContent = '내려가는 중…';
+        var end = draw(true);
+        timer = setTimeout(function () { finish(end); }, reduce ? 0 : 1850);
+      });
+      document.getElementById('ld-new').addEventListener('click', build);
+      document.getElementById('ld-all').addEventListener('click', function () {
+        if (busy) return;
+        revealed = [true, true, true, true];
+        renderBottom();
+      });
+      var ldResize = new ResizeObserver(function () { if (!busy) draw(false); });
+      ldResize.observe(svg);
+      build();
+    })();
 
     // 체크리스트 저장
     (function () {
