@@ -225,6 +225,10 @@
     .pips { display: inline-flex; gap: 3px; }
     .pips span { width: 7px; height: 7px; border-radius: 2px; background: var(--bar-bg); }
     .pips span.on { background: var(--ink); }
+    .na { font-size: 11.5px; color: var(--muted); }
+    .basis { list-style: none; display: grid; gap: 10px; }
+    .basis li { font-size: 14px; color: var(--body); line-height: 1.6; }
+    .basis b { color: var(--ink); }
     .disclaim { font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.55; }
 
     /* 제품 상세 */
@@ -324,15 +328,15 @@
         <div>
           <div class="hero-kicker"><span class="dot"></span>영쓰의 허리를 위한 네 대 비교 · 2026년 12월 기준</div>
           <h1>코지마 A430, 제스파 퍼스트클래스,<br />세라젬 M8·M10 중 우리집에 들일 한&nbsp;대</h1>
-          <p class="hero-desc">가격, 안마 방식, 허리 온열, 집에 들어갈 크기까지 같은 줄에 놓고 비교했습니다. 하이마트 견적까지 반영하면 <b>허리가 1순위라면 세라젬 M8 (견적 346만 원)</b>, <b>예산에 여유가 있으면 허리·골반 전용 엔진이 따로 있는 M10</b>, <b>예산을 아끼면서 강한 안마를 원하면 제스파 (견적 225만 원)</b>입니다.</p>
+          <p class="hero-desc">가격, 안마 방식, 허리 온열, 집에 들어갈 크기까지 같은 줄에 놓고 비교했습니다. 견적까지 반영하면 <b>허리가 목적이라면 세라젬 M8 (346만 원)</b>이 가격과 기능의 균형이 가장 좋고, <b>허리만 보고 155만 원을 더 쓸 수 있다면 M10 (501만 원)</b>입니다. 제스파는 가장 싸지만 허리를 따로 겨냥하는 구조가 없습니다.</p>
         </div>
         <aside class="verdict-box" aria-label="한 줄 결론">
           <div class="verdict-label"><span class="dot"></span>한 줄 결론</div>
           <ul class="verdict-list">
-            <li class="pick"><span class="k">허리 최우선</span><span class="v">세라젬 파우제 M8<small>척추 9지점 스캔 + 어깨~발까지 넓은 온열, 하이마트 견적 346만 원</small></span></li>
-            <li><span class="k">예산 여유</span><span class="v">세라젬 파우제 M10<small>허리·골반 전용 엔진 + 65도 온열볼, 온라인 610만 원 (견적 없음)</small></span></li>
-            <li><span class="k">가성비</span><span class="v">제스파 더 퍼스트 클래스<small>하이마트 견적 225만 원, 105mm 4D 모듈, 97kg로 가벼운 편</small></span></li>
-            <li><span class="k">깊게 눕기</span><span class="v">코지마 더블모션 A430<small>최대 약 170도, 상단 4D + 하단 엔진 이중 구동, 견적 276만 원</small></span></li>
+            <li class="pick"><span class="k">허리 최우선</span><span class="v">세라젬 파우제 M8<small>척추 9지점 스캔 + 등~발까지 넓은 온열, 견적 346만 원</small></span></li>
+            <li><span class="k">예산 여유</span><span class="v">세라젬 파우제 M10<small>허리·골반 전용 엔진 + 65도 온열볼, 견적 501만 원</small></span></li>
+            <li><span class="k">가격 최우선</span><span class="v">제스파 더 퍼스트 클래스<small>견적 225만 원으로 가장 저렴, 가볍고 작음. 허리 전용 기능은 약함</small></span></li>
+            <li><span class="k">중간 가격</span><span class="v">코지마 더블모션 A430<small>하단 엔진이 허리 아래를 따로 담당, 약 170도 리클라이닝, 견적 276만 원</small></span></li>
           </ul>
           <div class="verdict-foot">가격은 판매처와 시점에 따라 달라집니다. 매장에서 영쓰가 직접 앉아 보고 고르는 게 마지막 단계입니다.</div>
         </aside>
@@ -345,30 +349,35 @@
         <div class="sec-head">
           <div class="sec-num">01</div>
           <h2>하이마트에서 받은 실제 견적</h2>
-          <p>2026년 12월 20일 하이마트 상담 메모를 옮겼습니다. 할인을 모두 적용한 최종가입니다. 세라젬 M10은 견적을 받지 않았습니다.</p>
+          <p>2026년 12월 20일 받은 견적입니다. 할인을 모두 적용한 최종가이고, 세라젬 M10은 할인 내역 없이 최종가 501만 원만 받았습니다.</p>
         </div>
         <div class="q-legend"><span><i style="background:var(--border-strong)"></i>시작 가격</span><span><i style="background:var(--ink)"></i>할인 후 최종가</span></div>
         <div class="quote">
-          <div class="q-row low">
-            <div class="q-top"><span class="q-name">제스파 더 퍼스트 클래스<small>가장 저렴</small></span><span class="q-price">225<small>만 원</small></span></div>
-            <div class="q-bar"><span class="was" style="width:64%"></span><span class="now" style="width:53.6%"></span></div>
+          <div class="q-row">
+            <div class="q-top"><span class="q-name">제스파 더 퍼스트 클래스</span><span class="q-price">225<small>만 원</small></span></div>
+            <div class="q-bar"><span class="was" style="width:53.7%"></span><span class="now" style="width:44.9%"></span></div>
             <div class="q-steps"><b>269</b> → 할인 −44 → <b>225만 원</b></div>
           </div>
           <div class="q-row">
             <div class="q-top"><span class="q-name">코지마 더블모션 월넛 A430</span><span class="q-price">276<small>만 원</small></span></div>
-            <div class="q-bar"><span class="was" style="width:78.1%"></span><span class="now" style="width:65.7%"></span></div>
+            <div class="q-bar"><span class="was" style="width:65.5%"></span><span class="now" style="width:55.1%"></span></div>
             <div class="q-steps"><b>328</b> → 할인 −8 → <b>320</b> → 할인 −22, −22 → <b>276만 원</b></div>
           </div>
           <div class="q-row">
             <div class="q-top"><span class="q-name">세라젬 파우제 M8</span><span class="q-price">346<small>만 원</small></span></div>
-            <div class="q-bar"><span class="was" style="width:100%"></span><span class="now" style="width:82.4%"></span></div>
+            <div class="q-bar"><span class="was" style="width:83.8%"></span><span class="now" style="width:69.1%"></span></div>
             <div class="q-steps"><b>420</b> → 할인 −20 → <b>400</b> → 할인 −10 → <b>390</b> → 할인 −44 → <b>346만 원</b></div>
+          </div>
+          <div class="q-row">
+            <div class="q-top"><span class="q-name">세라젬 파우제 M10</span><span class="q-price">501<small>만 원</small></span></div>
+            <div class="q-bar"><span class="now" style="width:100%"></span></div>
+            <div class="q-steps">최종가 <b>501만 원</b> · 온라인 590~610만 원보다 약 90~110만 원 낮음</div>
           </div>
         </div>
         <div class="q-gap">
           <div>코지마는 제스파보다 <b>51만 원</b> 더</div>
-          <div>세라젬 M8은 제스파보다 <b>121만 원</b> 더</div>
           <div>세라젬 M8은 코지마보다 <b>70만 원</b> 더</div>
+          <div>세라젬 M10은 M8보다 <b>155만 원</b> 더</div>
         </div>
       </div>
     </section>
@@ -392,8 +401,8 @@
               </div>
             </div></div>
             <div class="plate-body">
-              <div class="plate-price"><strong>276만 원</strong><span>하이마트 견적 · 온라인 363만 원대</span></div>
-              <p class="plate-line">상단 4D 엔진과 하단 엔진이 따로 도는 이중 구동. 등받이가 약 170도까지 넘어가 가장 깊게 눕습니다.</p>
+              <div class="plate-price"><strong>276만 원</strong><span>견적 · 온라인 363만 원대</span></div>
+              <p class="plate-line">상단 4D 엔진과 하단 엔진이 따로 도는 이중 구동. 하단 엔진이 허리 아래와 엉덩이를 맡고, 약 170도까지 눕습니다.</p>
               <div class="plate-tags"><span class="tag hot">눕는 각도 1위</span><span class="tag">블루투스 스피커</span><span class="tag">독서등</span></div>
             </div>
           </a>
@@ -408,9 +417,9 @@
               </div>
             </div></div>
             <div class="plate-body">
-              <div class="plate-price"><strong>225만 원</strong><span>하이마트 견적 · 공식몰 329만 원대</span></div>
-              <p class="plate-line">최대 105mm 돌출하는 4D 모듈과 자동 코스 20가지. 셋 중 가장 가볍고 폭이 좁아 들이기 쉽습니다.</p>
-              <div class="plate-tags"><span class="tag hot">가격 부담 최소</span><span class="tag">음성 인식</span><span class="tag">허리 온열</span></div>
+              <div class="plate-price"><strong>225만 원</strong><span>견적 · 공식몰 329만 원대</span></div>
+              <p class="plate-line">4D 모듈(제조사 표기 최대 105mm 돌출)과 자동 코스 20가지. 넷 중 가장 싸고 가볍습니다. 허리 전용 구조는 없습니다.</p>
+              <div class="plate-tags"><span class="tag">견적 최저가</span><span class="tag">음성 인식</span><span class="tag">허리 온열</span></div>
             </div>
           </a>
 
@@ -425,7 +434,7 @@
               </div>
             </div></div>
             <div class="plate-body">
-              <div class="plate-price"><strong>346만 원</strong><span>하이마트 견적 · 온라인 386~420만 원</span></div>
+              <div class="plate-price"><strong>346만 원</strong><span>견적 · 온라인 386~420만 원</span></div>
               <p class="plate-line">척추 라인을 9개 지점으로 스캔하고, 등·어깨·엉덩이·종아리·발까지 온열. 허리 관리에 가장 가까운 구성입니다.</p>
               <div class="plate-tags"><span class="tag hot">온열 범위 1위</span><span class="tag">척추 스캔</span><span class="tag">에어포켓 24개</span></div>
             </div>
@@ -441,7 +450,7 @@
               </div>
             </div></div>
             <div class="plate-body">
-              <div class="plate-price"><strong>590~610만 원</strong><span>온라인가 · 하이마트 견적 없음</span></div>
+              <div class="plate-price"><strong>501만 원</strong><span>견적 · 온라인 590~610만 원</span></div>
               <p class="plate-line">목·어깨 엔진과 허리·골반 엔진이 따로 돌아 부위별로 강도와 기법을 나눠 정합니다. 온열볼은 10분 만에 최고 65도.</p>
               <div class="plate-tags"><span class="tag hot">허리 전용 엔진</span><span class="tag">자동 24 · 수동 9</span><span class="tag">무상 AS 5년</span></div>
             </div>
@@ -476,11 +485,11 @@
             <tbody>
               <tr class="group"><th colspan="5">가격</th></tr>
               <tr>
-                <th class="rowh" scope="row">하이마트 견적</th>
+                <th class="rowh" scope="row">견적가</th>
                 <td><b>276만 원</b><span class="note">328만 원에서 할인</span></td>
                 <td class="best"><b>225만 원</b><span class="note">269만 원에서 할인</span></td>
                 <td><b>346만 원</b><span class="note">420만 원에서 할인</span></td>
-                <td><span class="check">견적 없음</span></td>
+                <td><b>501만 원</b><span class="note">최종가만 받음</span></td>
               </tr>
               <tr>
                 <th class="rowh" scope="row">온라인 구매가</th>
@@ -501,7 +510,7 @@
               <tr>
                 <th class="rowh" scope="row">안마 모듈</th>
                 <td><b>상단 4D + 하단 엔진</b><span class="note">듀얼 엔진, SL프레임</span></td>
-                <td class="best"><b>4D, 최대 105mm 돌출</b><span class="note">L&amp;S 인체공학 프레임</span></td>
+                <td><b>4D, 최대 105mm 돌출</b><span class="note">제조사 표기 · L&amp;S 프레임</span></td>
                 <td><b>9단계 지압 모듈</b><span class="note">스파인·써멀·카이로 테크</span></td>
                 <td class="best"><b>듀얼 엔진 (목·어깨 / 허리·골반)</b><span class="note">부위별로 속도·강도·기법 따로 설정</span></td>
               </tr>
@@ -620,7 +629,7 @@
         <div class="sec-head">
           <div class="sec-num">04</div>
           <h2>무엇을 먼저 볼지 고르면 순위가 바뀝니다</h2>
-          <p>여섯 가지 기준에 5점 만점으로 점수를 매기고, 고른 기준에 가중치를 줬습니다. 기본값은 영쓰 허리 기준입니다.</p>
+          <p>일곱 가지 기준에 5점 만점으로 점수를 매기고, 고른 기준에 가중치를 줬습니다. 기본값은 영쓰 허리 기준입니다. 점수를 매긴 근거는 아래에 모두 적었습니다.</p>
         </div>
         <div class="chips" role="tablist" aria-label="평가 기준">
           <button type="button" class="chip active" data-preset="waist" role="tab" aria-selected="true">영쓰 허리 우선</button>
@@ -645,7 +654,20 @@
             </table>
           </div>
         </div>
-        <p class="disclaim">점수는 위 비교표의 공개 사양을 바탕으로 매긴 우리집 기준 주관 평가입니다. 가격 점수는 하이마트 견적 기준이고, 견적이 없는 M10은 온라인가로 매겼습니다. M10의 눕는 각도는 자료가 없어 중간값 3점으로 두었습니다. 실제 사용 후기나 의학적 효과를 근거로 한 점수가 아닙니다. 허리 통증이 계속되면 안마의자보다 진료가 먼저입니다.</p>
+        <div class="panel" style="margin-top:16px">
+          <div class="panel-title">점수 근거</div>
+          <div class="panel-sub">제조사가 홍보하는 수치보다, 실제로 다른 구조가 있는지를 기준으로 매겼습니다.</div>
+          <ul class="basis">
+            <li><b>허리 집중</b> 허리를 따로 겨냥하는 구조가 있는가. M10 허리·골반 전용 엔진 5, M8 척추 9지점 스캔 5, 코지마 하단 엔진 4, 제스파는 허리 온열·체형 인식뿐이라 3.</li>
+            <li><b>온열</b> 범위와 세기. M8 등~발까지 5, M10 65도 온열볼이지만 범위 미확인이라 4, 코지마 등·제스파 허리 한 곳씩 3.</li>
+            <li><b>안마 강도</b> 엔진 구성. 부위별 듀얼 엔진인 M10 5, 나머지 4. 제스파의 105mm 돌출은 제조사 표기라 따로 가산하지 않았습니다.</li>
+            <li><b>눕는 각도</b> 코지마 약 170도 5, 제스파·M8 160도 4. M10은 자료가 없어 점수 계산에서 뺐습니다.</li>
+            <li><b>가격 부담</b> 견적 기준. 225만 원 5, 276만 원 4, 346만 원 3, 501만 원 1.</li>
+            <li><b>설치·공간</b> 무게·폭·길이. 제스파 97kg·폭 76.5cm 5, 코지마 113kg·눕힘 211cm 3, M8 111kg·폭 90cm 3, M10 139kg 2.</li>
+            <li><b>검증·AS</b> 출시 시기, 후기 양, 무상 AS. M10 무상 AS 5년 표기 5, M8·코지마 4, 제스파는 2026년 1월 신제품에 AS 기간 미확인이라 3.</li>
+          </ul>
+        </div>
+        <p class="disclaim">점수는 위 비교표의 공개 사양을 바탕으로 매긴 우리집 기준 주관 평가입니다. 자료가 없는 항목은 0점이나 중간값을 주지 않고 그 제품의 계산에서 뺐습니다. 실제 사용 후기나 의학적 효과를 근거로 한 점수가 아닙니다. 허리 통증이 계속되면 안마의자보다 진료가 먼저입니다.</p>
       </div>
     </section>
 
@@ -662,7 +684,7 @@
           <div class="detail-head">
             <div>
               <h3>세라젬 파우제 M10</h3>
-              <div class="plate-model">590~610만 원 · 구독 월 123,000원 · 2025년 4월 출시</div>
+              <div class="plate-model">견적 501만 원 · 온라인 590~610만 원 · 2025년 4월 출시</div>
             </div>
             <span class="fit-for">허리를 최우선으로, 예산에 여유가 있을 때</span>
           </div>
@@ -679,20 +701,20 @@
             <div class="cons">
               <h4>아쉬운 점</h4>
               <ul>
-                <li>넷 중 가장 비쌉니다. 온라인가 기준으로도 M8 하이마트 견적보다 약 260만 원, 제스파보다 약 380만 원 더 듭니다.</li>
+                <li>넷 중 가장 비쌉니다. 견적 기준으로 M8보다 155만 원, 제스파보다 276만 원 더 듭니다.</li>
                 <li>139kg으로 가장 무겁고 소비전력도 350W로 가장 큽니다. 반입 경로와 바닥 상태를 확인해야 합니다.</li>
                 <li>최대 리클라이닝 각도, 에어 구성, 권장 문 폭은 공개 자료에서 확인하지 못했습니다.</li>
               </ul>
             </div>
           </div>
-          <div class="detail-memo"><b>메모</b> 세라젬 매장에는 M8과 M10이 같이 있는 경우가 많습니다. 영쓰가 두 대에서 허리 코스를 연달아 받아 보고, 허리·골반 전용 엔진의 차이가 200만 원 넘게 더 낼 만큼 느껴지는지가 결정 포인트입니다. M10도 하이마트 견적을 받아 보면 차이가 줄어들 수 있습니다.</div>
+          <div class="detail-memo"><b>메모</b> 세라젬 매장에는 M8과 M10이 같이 있는 경우가 많습니다. 영쓰가 두 대에서 허리 코스를 연달아 받아 보고, 허리·골반 전용 엔진의 차이가 155만 원을 더 낼 만큼 느껴지는지가 결정 포인트입니다.</div>
         </article>
 
         <article class="detail" id="d-ceragem">
           <div class="detail-head">
             <div>
               <h3>세라젬 파우제 M8</h3>
-              <div class="plate-model">하이마트 견적 346만 원 · 온라인 386~420만 원 · 구독 월 84,000원</div>
+              <div class="plate-model">견적 346만 원 · 온라인 386~420만 원 · 구독 월 84,000원</div>
             </div>
             <span class="fit-for">허리 관리가 가장 중요할 때</span>
           </div>
@@ -709,30 +731,30 @@
             <div class="cons">
               <h4>아쉬운 점</h4>
               <ul>
-                <li>하이마트 견적 기준으로 제스파보다 121만 원, 코지마보다 70만 원 더 듭니다.</li>
+                <li>견적 기준으로 제스파보다 121만 원, 코지마보다 70만 원 더 듭니다.</li>
                 <li>폭이 90cm로 가장 넓고, 현관·방문 폭 95cm 이상을 권장합니다.</li>
                 <li>허리만 따로 강도를 정하는 전용 엔진은 M10에만 있습니다.</li>
                 <li>지압 중심이라 두드림·주무름의 강한 타격감은 제스파 쪽이 나을 수 있습니다.</li>
               </ul>
             </div>
           </div>
-          <div class="detail-memo"><b>메모</b> 하이마트 견적 346만 원은 60개월 구독(총 504만 원)보다 158만 원 쌉니다. 산다면 일시불이 확실히 유리합니다.</div>
+          <div class="detail-memo"><b>메모</b> 견적 346만 원은 60개월 구독(총 504만 원)보다 158만 원 쌉니다. 산다면 일시불이 확실히 유리합니다.</div>
         </article>
 
         <article class="detail" id="d-zespa">
           <div class="detail-head">
             <div>
               <h3>제스파 더 퍼스트 클래스</h3>
-              <div class="plate-model">하이마트 견적 225만 원 · 온라인 279~329만 원 · 2026년 1월 출시</div>
+              <div class="plate-model">견적 225만 원 · 온라인 279~329만 원 · 2026년 1월 출시</div>
             </div>
-            <span class="fit-for">예산 안에서 강한 안마를 원할 때</span>
+            <span class="fit-for">가격이 1순위일 때</span>
           </div>
           <div class="pc">
             <div class="pros">
               <h4>좋은 점</h4>
               <ul>
-                <li>최대 105mm까지 튀어나오는 4D 모듈. 주무름·두드림이 깊게 들어가는 쪽입니다.</li>
-                <li>하이마트 견적 225만 원으로 넷 중 가장 저렴합니다. 공식몰 가격보다도 100만 원 이상 낮습니다.</li>
+                <li>4D 모듈이 최대 105mm까지 튀어나온다고 제조사가 밝히고 있습니다. 실제 체감 강도는 매장에서 확인이 필요합니다.</li>
+                <li>견적 225만 원으로 넷 중 가장 저렴합니다.</li>
                 <li>약 97kg, 폭 76.5cm로 가장 가볍고 좁아서 집에 들이기 쉽습니다.</li>
                 <li>자동 코스 20가지, 음성 인식, 자동 체형 인식.</li>
               </ul>
@@ -740,22 +762,22 @@
             <div class="cons">
               <h4>아쉬운 점</h4>
               <ul>
-                <li>온열이 허리 부위 위주입니다. 세라젬 M8처럼 전신 온열은 아닙니다.</li>
-                <li>2026년 1월 출시 신제품이라 실사용 후기가 아직 적습니다.</li>
-                <li>판매처마다 가격 차이가 큽니다 (온라인 279만~459만 원 표기). 하이마트 견적이 가장 낮았습니다.</li>
-              </ul>
+                <li>허리를 따로 겨냥하는 구조(전용 엔진, 척추 스캔)가 없습니다. 허리 관련 기능은 허리 온열 시트와 체형 인식입니다.</li>
+                <li>온열이 허리 한 곳뿐입니다.</li>
+                <li>2026년 1월 출시 신제품이라 실사용 후기가 적고, 무상 AS 기간도 공개 자료에서 확인하지 못했습니다.</li>
+                              </ul>
             </div>
           </div>
-          <div class="detail-memo"><b>메모</b> 4D 돌출이 강한 제품은 처음엔 아플 수 있습니다. 매장에서 강도를 가장 약하게 놓고 허리 코스를 먼저 받아 보세요.</div>
+          <div class="detail-memo"><b>메모</b> 세라젬 M8보다 121만 원 싸다는 게 가장 큰 장점입니다. 허리 목적이라면 매장에서 M8과 허리 코스를 연달아 받아 보고, 그 차이가 121만 원만큼인지 판단해 보세요.</div>
         </article>
 
         <article class="detail" id="d-cozyma">
           <div class="detail-head">
             <div>
               <h3>코지마 더블모션 월넛 A430</h3>
-              <div class="plate-model">하이마트 견적 276만 원 · 온라인 약 363만 원</div>
+              <div class="plate-model">견적 276만 원 · 온라인 약 363만 원</div>
             </div>
-            <span class="fit-for">눕듯이 편하게 받고 싶을 때</span>
+            <span class="fit-for">허리 아래까지 받으면서 예산을 아낄 때</span>
           </div>
           <div class="pc">
             <div class="pros">
@@ -770,7 +792,7 @@
             <div class="cons">
               <h4>아쉬운 점</h4>
               <ul>
-                <li>하이마트 견적으로 제스파보다 51만 원 높은데, 온열은 등 위주입니다.</li>
+                <li>견적으로 제스파보다 51만 원 높고, 온열은 등 한 곳입니다.</li>
                 <li>눕혔을 때 길이가 약 211cm로 가장 깁니다 (자료 혼재). 놓을 자리 뒤쪽 여유가 필요합니다.</li>
                 <li>113~115kg로 무거운 편이고, 에어백 범위·AS 기간이 자료마다 달라 확인이 필요합니다.</li>
               </ul>
@@ -848,30 +870,33 @@
       { k: 'power',  label: '안마 강도' },
       { k: 'recline',label: '눕는 각도' },
       { k: 'price',  label: '가격 부담' },
-      { k: 'space',  label: '설치·공간' }
+      { k: 'space',  label: '설치·공간' },
+      { k: 'trust',  label: '검증·AS' }
     ];
     var chairs = [
-      { id: 'cozyma',  name: '코지마 A430',          s: { waist: 4, heat: 3, power: 4, recline: 5, price: 4, space: 3 } },
-      { id: 'zespa',   name: '제스파 퍼스트클래스',   s: { waist: 4, heat: 3, power: 5, recline: 4, price: 5, space: 5 } },
-      { id: 'ceragem', name: '세라젬 파우제 M8',      s: { waist: 5, heat: 5, power: 4, recline: 4, price: 3, space: 3 } },
-      { id: 'm10',     name: '세라젬 파우제 M10',     s: { waist: 5, heat: 5, power: 5, recline: 3, price: 1, space: 2 } }
+      { id: 'cozyma',  name: '코지마 A430',          s: { waist: 4, heat: 3, power: 4, recline: 5, price: 4, space: 3, trust: 4 } },
+      { id: 'zespa',   name: '제스파 퍼스트클래스',   s: { waist: 3, heat: 3, power: 4, recline: 4, price: 5, space: 5, trust: 3 } },
+      { id: 'ceragem', name: '세라젬 파우제 M8',      s: { waist: 5, heat: 5, power: 4, recline: 4, price: 3, space: 3, trust: 4 } },
+      { id: 'm10',     name: '세라젬 파우제 M10',     s: { waist: 5, heat: 4, power: 5, recline: null, price: 1, space: 2, trust: 5 } }
     ];
     var presets = {
-      waist:  { title: '영쓰 허리 우선 순위', sub: '허리 ×3, 온열 ×2, 나머지 ×1', w: { waist: 3, heat: 2, power: 1, recline: 1, price: 1, space: 1 } },
-      value:  { title: '예산 아끼기 순위',    sub: '가격 ×3, 허리 ×2, 나머지 ×1', w: { waist: 2, heat: 1, power: 1, recline: 1, price: 3, space: 1 } },
-      strong: { title: '시원한 주무름 순위',  sub: '안마 강도 ×3, 허리 ×2, 나머지 ×1', w: { waist: 2, heat: 1, power: 3, recline: 1, price: 1, space: 1 } },
-      space:  { title: '집이 좁을 때 순위',   sub: '설치·공간 ×3, 허리 ×2, 나머지 ×1', w: { waist: 2, heat: 1, power: 1, recline: 1, price: 1, space: 3 } },
-      nobudget: { title: '예산 상관없이 본 순위', sub: '허리 ×3, 온열 ×2, 안마 강도 ×2, 눕는 각도 ×1, 가격·공간 제외', w: { waist: 3, heat: 2, power: 2, recline: 1, price: 0, space: 0 } },
-      even:   { title: '전부 똑같이 본 순위', sub: '여섯 기준 모두 ×1', w: { waist: 1, heat: 1, power: 1, recline: 1, price: 1, space: 1 } }
+      waist:  { title: '영쓰 허리 우선 순위', sub: '허리 ×3, 온열 ×2, 나머지 ×1', w: { waist: 3, heat: 2, power: 1, recline: 1, price: 1, space: 1, trust: 1 } },
+      value:  { title: '예산 아끼기 순위',    sub: '가격 ×3, 허리 ×2, 나머지 ×1', w: { waist: 2, heat: 1, power: 1, recline: 1, price: 3, space: 1, trust: 1 } },
+      strong: { title: '시원한 주무름 순위',  sub: '안마 강도 ×3, 허리 ×2, 나머지 ×1', w: { waist: 2, heat: 1, power: 3, recline: 1, price: 1, space: 1, trust: 1 } },
+      space:  { title: '집이 좁을 때 순위',   sub: '설치·공간 ×3, 허리 ×2, 나머지 ×1', w: { waist: 2, heat: 1, power: 1, recline: 1, price: 1, space: 3, trust: 1 } },
+      nobudget: { title: '예산 상관없이 본 순위', sub: '허리 ×3, 온열 ×2, 안마 강도 ×2, 나머지 ×1, 가격·공간 제외', w: { waist: 3, heat: 2, power: 2, recline: 1, price: 0, space: 0, trust: 1 } },
+      even:   { title: '전부 똑같이 본 순위', sub: '일곱 기준 모두 ×1', w: { waist: 1, heat: 1, power: 1, recline: 1, price: 1, space: 1, trust: 1 } }
     };
 
     function render(key) {
       var p = presets[key];
-      var max = 0;
-      criteria.forEach(function (c) { max += p.w[c.k] * 5; });
       var rows = chairs.map(function (ch) {
-        var t = 0;
-        criteria.forEach(function (c) { t += ch.s[c.k] * p.w[c.k]; });
+        var t = 0, max = 0;
+        criteria.forEach(function (c) {
+          if (ch.s[c.k] == null) return;
+          t += ch.s[c.k] * p.w[c.k];
+          max += p.w[c.k] * 5;
+        });
         return { name: ch.name, pct: Math.round(t / max * 100) };
       }).sort(function (a, b) { return b.pct - a.pct; });
 
@@ -889,6 +914,7 @@
         return '<tr><th scope="row">' + c.label + (w > 1 ? '<em>×' + w + '</em>' : (w === 0 ? '<em>제외</em>' : '')) + '</th>' +
           chairs.map(function (ch) {
             var v = ch.s[c.k], pips = '';
+            if (v == null) return '<td><span class="na">자료 없음</span></td>';
             for (var i = 1; i <= 5; i++) pips += '<span' + (i <= v ? ' class="on"' : '') + '></span>';
             return '<td><span class="pips" aria-label="' + v + '점">' + pips + '</span></td>';
           }).join('') + '</tr>';
